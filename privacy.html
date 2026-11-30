@@ -74,10 +74,12 @@
 
   <p><strong>App activity data</strong></p>
   <ul>
-    <li>Your puzzle and practice test history (scores, correct/incorrect answers, time taken, dates)</li>
+    <li>Your daily puzzle and practice test history (for each game: score, number of correct and incorrect answers, number of guesses, time taken, date)</li>
+    <li>A summary of your statistics (games played and won, best streak, practice totals per topic, recent results)</li>
     <li>Your current streak and last played date</li>
-    <li>Your in-app purchase history and credit balance</li>
-    <li>Your push notification token (FCM token), if you enable notifications — deleted when you turn notifications off</li>
+    <li>Your in-app purchase history and credit balance, once paid features are available</li>
+    <li>Your push notification token (FCM token) and a subscription to our daily-puzzle notification topic, if you enable notifications — both removed when you turn notifications off</li>
+    <li>Request counters (how many times your account called our server functions in an hour), used to prevent abuse</li>
   </ul>
 
   <p><strong>Automatically collected data (via Firebase)</strong></p>
@@ -86,11 +88,14 @@
     <li>App usage analytics such as session duration and screen views (Firebase Analytics)</li>
     <li>A Firebase Installation ID and app-instance ID used to identify your app install</li>
     <li>An advertising ID (Google Ad ID) collected by Firebase Analytics — we do not use this for advertising</li>
+    <li>A device and app integrity check (Firebase App Check using Google Play Integrity) to confirm requests come from the genuine app</li>
   </ul>
 
-  <p><strong>Device preferences (stored only on your device)</strong></p>
+  <p><strong>Data stored on your device</strong></p>
   <ul>
-    <li>Notification preference, streak data and whether you have seen certain in-app tips — stored in SharedPreferences on your device only and backed up to your Google account via Android Backup</li>
+    <li>Your notification preference, whether you have seen certain in-app tips, and today's finished puzzle (board and answer)</li>
+    <li>A local copy of your synced data so the app works offline</li>
+    <li>Android's automatic backup may back up this app data to your Google account; you can control this in your device's backup settings</li>
   </ul>
 
   <h2>3. How We Use Your Information</h2>
@@ -107,17 +112,18 @@
   <h2>4. Third-Party Services</h2>
   <p>AceInMath uses the following third-party services, each with their own privacy policies:</p>
   <ul>
-    <li><strong>Google Firebase</strong> (Authentication, Firestore, Cloud Functions, Analytics, Crashlytics, Messaging) — <a href="https://firebase.google.com/support/privacy" target="_blank">Firebase Privacy</a></li>
+    <li><strong>Google Firebase</strong> (Authentication, Firestore, Cloud Functions, Analytics, Crashlytics, Messaging, App Check) — <a href="https://firebase.google.com/support/privacy" target="_blank">Firebase Privacy</a></li>
+    <li><strong>Google Play Integrity API</strong> — verifies that requests come from the genuine app on a genuine device — <a href="https://policies.google.com/privacy" target="_blank">Google Privacy Policy</a></li>
     <li><strong>Google Sign-In / Play Services</strong> — <a href="https://policies.google.com/privacy" target="_blank">Google Privacy Policy</a></li>
     <li><strong>BillDesk</strong> — payment processing for in-app purchases — <a href="https://www.billdesk.com/web/privacy-policy" target="_blank">BillDesk Privacy Policy</a></li>
   </ul>
 
   <h2>5. Data Storage and Security</h2>
-  <p>Your data is stored on Google Firebase servers. Firebase uses industry-standard encryption in transit (TLS) and at rest. Your answers and scores are sent to our backend via authenticated Cloud Functions — only you can access your own data.</p>
+  <p>Your data is stored on Google Firebase servers. Firebase uses industry-standard encryption in transit (TLS) and at rest. Your puzzle and test answers are checked by our authenticated Cloud Functions, and your account data is protected by security rules so that only you can access your own data through the app.</p>
   <p>We do not store payment card details. Payment processing is handled entirely by BillDesk.</p>
 
   <h2>6. Data Retention</h2>
-  <p>We retain your account data for as long as your account is active. You can delete your account and all associated data directly from the app: go to Settings → Delete Account. Deletion is permanent and removes your account and app data from our servers immediately; anonymised analytics and crash reports are retained by Firebase for a limited period per their retention policy. If you are unable to access the app, you may also request deletion by emailing us at <a href="mailto:support@aceinmath.com">support@aceinmath.com</a>.</p>
+  <p>We retain your account data for as long as your account is active. You can delete your account and all associated data directly from the app: go to Settings → Delete Account. Deletion is permanent and removes your account and app data from our servers immediately — your profile, game history, statistics, request counters and notification subscription; anonymised analytics and crash reports are retained by Firebase for a limited period per their retention policy. If you are unable to access the app, you may also request deletion by emailing us at <a href="mailto:support@aceinmath.com">support@aceinmath.com</a>.</p>
 
   <h2>7. Children's Privacy</h2>
   <p>AceInMath is intended for users aged 13 and above. We do not knowingly collect personal information from children under 13. If you believe a child under 13 has provided us with personal information, please contact us at <a href="mailto:support@aceinmath.com">support@aceinmath.com</a> and we will delete it promptly.</p>
@@ -127,7 +133,7 @@
   <ul>
     <li>Access the personal data we hold about you</li>
     <li>Request correction of inaccurate data</li>
-    <li>Request deletion of your account and data</li>
+    <li>Delete your account and data at any time in the app (Settings → Delete Account), or request deletion by email</li>
     <li>Opt out of push notifications at any time in the app's Settings screen</li>
   </ul>
   <p>To exercise any of these rights, contact us at <a href="mailto:support@aceinmath.com">support@aceinmath.com</a>.</p>

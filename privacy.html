@@ -77,7 +77,7 @@
     <li>Your daily puzzle and practice test history (for each game: score, number of correct and incorrect answers, number of guesses, time taken, date)</li>
     <li>A summary of your statistics (games played and won, best streak, practice totals per topic, recent results)</li>
     <li>Your current streak and last played date</li>
-    <li>Your in-app purchase history and credit balance, once paid features are available</li>
+    <li>Your purchases (what you bought, when, and when it expires) and how many tests you have taken with them, once paid features are available</li>
     <li>Your push notification token (FCM token) and a subscription to our daily-puzzle notification topic, if you enable notifications — both removed when you turn notifications off</li>
     <li>Request counters (how many times your account called our server functions in an hour), used to prevent abuse</li>
   </ul>
@@ -99,23 +99,36 @@
   </ul>
 
   <p><strong>On the web companion (aceinmath.com)</strong></p>
-  <p>The web version of the daily puzzle has no sign-in and asks for no personal details. When you play it:</p>
+  <p>The daily puzzle on the web has no sign-in and asks for no personal details. When you play it:</p>
   <ul>
-    <li>Your browser is given an anonymous account ID (Firebase Authentication). It is not linked to your name, email address or your Android app account</li>
+    <li>Your browser is given an anonymous account ID (Firebase Authentication). It is not linked to your name or email address unless you sign in to take tests (below)</li>
     <li>Each guess is sent to our server to be checked, and a count of these requests is kept to prevent abuse</li>
     <li>When you finish a puzzle, the result is saved against the anonymous ID: your guesses, whether you solved it, the puzzle date, and how long you took (start and end time, and the time you were actively playing). We use this to calibrate puzzle difficulty</li>
     <li>Google reCAPTCHA Enterprise (Firebase App Check) checks that requests come from a real browser, not a bot. Google may collect browser and device information and set a cookie for this purpose</li>
     <li>Our hosting provider, Vercel, keeps standard request logs (such as IP address and browser type) to serve and protect the site</li>
     <li>Your board, streak, scratchpad notes, theme choice and today's puzzle are stored only in your browser (local storage) and are never sent to us</li>
   </ul>
-  <p>The web companion uses Vercel Web Analytics and Speed Insights to count visits and measure page speed. These do not use cookies or identify you. It does not use crash reporting, advertising IDs, push notifications or payments. Clearing your browser's data for the site removes everything stored in your browser and starts a new anonymous ID. Because web results are not linked to your identity, we cannot look them up by name or email; they are kept to improve the game.</p>
+  <p>The web companion uses Vercel Web Analytics and Speed Insights to count visits and measure page speed. These do not use cookies or identify you. It does not use crash reporting, advertising IDs or push notifications. Clearing your browser's data for the site removes everything stored in your browser and starts a new anonymous ID. Puzzle results from a browser that never signed in are not linked to your identity, so we cannot look them up by name or email; they are kept to improve the game.</p>
+
+  <p><strong>Practice tests on aceinmath.com (Google Sign-In)</strong></p>
+  <p>Practice tests on the web need you to sign in with Google. When you do:</p>
+  <ul>
+    <li>We receive your name, email address and profile photo URL from your Google account, and your browser's anonymous account becomes your signed-in account (the same account as the Android app if you use the same Google account). We do not receive your Google password or access any other Google data</li>
+    <li>For each test we record which questions you were given, your answers, your results and when you took it, so that each test is graded once and you can see your results</li>
+    <li>We record what you can take: whether you have used your free test, and any tests or passes you have bought and when they expire</li>
+    <li>Your recent scores and progress per topic are also kept in your browser (local and session storage) to show your progress</li>
+  </ul>
+
+  <p><strong>Purchases on aceinmath.com (once paid tests are available)</strong></p>
+  <p>Payments are handled by Paddle.com, our Merchant of Record, on its own checkout. Paddle collects your payment details, email address, country and postcode to process the payment and to calculate tax, under <a href="https://www.paddle.com/legal/privacy" target="_blank" rel="noopener">Paddle's Privacy Policy</a>. We receive from Paddle your order number, email address, country, what you bought and the amount, and we keep this to give you access and to handle refunds and support. We never see or store your card or bank details.</p>
 
   <h2>3. How We Use Your Information</h2>
   <ul>
     <li>To create and maintain your account</li>
     <li>To save your progress, streaks and scores across devices</li>
     <li>To send you push notifications about daily puzzles (only if you opt in)</li>
-    <li>To process in-app purchases</li>
+    <li>To grade each practice test once and decide which tests you can take (your free test and purchases)</li>
+    <li>To process purchases and handle refunds and support</li>
     <li>To diagnose crashes and improve app stability</li>
     <li>To understand how the app is used and improve it</li>
   </ul>
@@ -128,15 +141,15 @@
     <li><strong>Google Play Integrity API</strong> — verifies that requests come from the genuine app on a genuine device — <a href="https://policies.google.com/privacy" target="_blank">Google Privacy Policy</a></li>
     <li><strong>Google Sign-In / Play Services</strong> — <a href="https://policies.google.com/privacy" target="_blank">Google Privacy Policy</a></li>
     <li><strong>Vercel</strong> — hosting, Web Analytics and Speed Insights for the web companion — <a href="https://vercel.com/legal/privacy-policy" target="_blank">Vercel Privacy Policy</a></li>
-    <li><strong>BillDesk</strong> — payment processing for in-app purchases — <a href="https://www.billdesk.com/web/privacy-policy" target="_blank">BillDesk Privacy Policy</a></li>
+    <li><strong>Paddle</strong> — payment processing and Merchant of Record for purchases on aceinmath.com — <a href="https://www.paddle.com/legal/privacy" target="_blank">Paddle Privacy Policy</a></li>
   </ul>
 
   <h2>5. Data Storage and Security</h2>
   <p>Your data is stored on Google Firebase servers. Firebase uses industry-standard encryption in transit (TLS) and at rest. Your puzzle and test answers are checked by our authenticated Cloud Functions, and your account data is protected by security rules so that only you can access your own data through the app.</p>
-  <p>We do not store payment card details. Payment processing is handled entirely by BillDesk.</p>
+  <p>We do not store payment card details. Payment processing is handled entirely by Paddle.</p>
 
   <h2>6. Data Retention</h2>
-  <p>We retain your account data for as long as your account is active. You can delete your account and all associated data directly from the app: go to Settings → Delete Account. Deletion is permanent and removes your account and app data from our servers immediately — your profile, game history, statistics, request counters and notification subscription; anonymised analytics and crash reports are retained by Firebase for a limited period per their retention policy. If you are unable to access the app, you may also request deletion by emailing us at <a href="mailto:support@aceinmath.com">support@aceinmath.com</a>.</p>
+  <p>We retain your account data for as long as your account is active. You can delete your account and all associated data directly from the app: go to Settings → Delete Account. Deletion is permanent and removes your account and app data from our servers immediately — your profile, game history, statistics, request counters and notification subscription; anonymised analytics and crash reports are retained by Firebase for a limited period per their retention policy. If you are unable to access the app, or you only use aceinmath.com, you can request deletion by emailing us at <a href="mailto:support@aceinmath.com">support@aceinmath.com</a> from the email address of your account. We will delete your account, test records and access records; records of purchases that we are required to keep for tax and accounting are kept by Paddle and, where required, by us.</p>
 
   <h2>7. Children's Privacy</h2>
   <p>AceInMath is intended for users aged 13 and above. We do not knowingly collect personal information from children under 13. If you believe a child under 13 has provided us with personal information, please contact us at <a href="mailto:support@aceinmath.com">support@aceinmath.com</a> and we will delete it promptly.</p>
@@ -146,7 +159,7 @@
   <ul>
     <li>Access the personal data we hold about you</li>
     <li>Request correction of inaccurate data</li>
-    <li>Delete your account and data at any time in the app (Settings → Delete Account), or request deletion by email</li>
+    <li>Delete your account and data at any time in the app (Settings → Delete Account), or request deletion by email (the way to do it if you only use aceinmath.com)</li>
     <li>Opt out of push notifications at any time in the app's Settings screen</li>
   </ul>
   <p>To exercise any of these rights, contact us at <a href="mailto:support@aceinmath.com">support@aceinmath.com</a>.</p>
